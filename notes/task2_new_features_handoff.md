@@ -6,11 +6,11 @@ Written 29 Nov 2026 for the session that writes the report. All numbers below ar
 
 | Branch | Commit(s) | Contents |
 | --- | --- | --- |
-| `main` | `000e253` | Hand-in notebook before this work (pushed to origin). |
-| `experiment/task2-features` | `7be4448`, `cffc45b`, `215a00e` | `experiments/task2_feature_experiments.ipynb` (the evidence) and `station_hours.csv.gz` (data cache readable by pandas 2 and 3). Local only, not pushed. |
-| `task2-new-features` | `0ff22d4` | The addition to `ev_charging_palo_alto.ipynb` Section 3.2. Branched off `main`. Local only, not pushed, not merged. |
+| `main` | `000e253` | Hand-in notebook before this work. |
+| `experiment/task2-features` | `c88c871`, `5fa2848`, `ecfe0ce` | `experiments/task2_feature_experiments.ipynb` (the evidence) and `station_hours.csv.gz` (data cache readable by pandas 2 and 3). |
+| `task2-new-features` | `8d34f70`, `7901086`, merge `83c2815`, and a follow-up that updates references | The addition to `ev_charging_palo_alto.ipynb` Section 3.2 and this file. Branched off `main`, and `experiment/task2-features` is merged into it, so it contains everything above. |
 
-The two branches are independent. Section 3.2.7 in the main notebook *refers* to `experiments/task2_feature_experiments.ipynb`, which only exists on `experiment/task2-features`. If only `task2-new-features` is merged into `main`, that reference points to a missing file: either merge both, or reword the reference.
+All branches are on origin. Nothing is merged into `main` yet: merging `task2-new-features` brings in all of this work, including the experiment notebook that Section 3.2.7 refers to.
 
 ## What was added to the main notebook (branch `task2-new-features`)
 
@@ -38,7 +38,7 @@ Model: `HistGradientBoostingRegressor` with the settings chosen in 3.2.6 (square
 
 ## How the features were chosen (experiment notebook, never on the test set)
 
-All in `experiments/task2_feature_experiments.ipynb` on `experiment/task2-features`. The test period is deleted before any feature is built.
+All in `experiments/task2_feature_experiments.ipynb`. The test period is deleted before any feature is built.
 
 - **Three expanding-window validation folds**, 271 days each, back to back, ending the day before the test period: fold 1 = 30 Jan – 27 Oct 2017, fold 2 = 28 Oct 2017 – 25 Jul 2018, fold 3 = 26 Jul 2018 – 22 Apr 2019 (= the 3.2.6 validation slice). Each fold trains on everything before its window. Variants are ranked by their mean % change against the 3.2 feature set, averaged over the folds.
 - **Experiment 1, rolling vs frozen baseline**: rolling 12w beat frozen on all three folds; 12 weeks beat 8 weeks. A "recent vs normal" ratio (`Hour_Mean_7d / baseline`) added nothing (redundant for trees) → dropped.
@@ -92,5 +92,5 @@ New features vs tuned boosting: **MAE −5.9%, RMSE −1.8%.**
 - The report text in Section 3.2 (summary bullets in cell 133, the interpretation paragraphs in cells 109, 122, 127, 130) still describes the tuned model only. The 3.2.7 text (cell 110) and the draft bullet (cell 134) are drafts.
 - Decision-notes blocks ("Decision notes (internal – remove before hand-in)") are in cells 111 and 134 and must be removed before hand-in.
 - The main notebook with the addition was run end to end with the pinned versions only, not in Anaconda (the same feature code did run in Anaconda in the experiment notebook).
-- Neither branch is pushed or merged.
+- Nothing is merged into `main` yet (see "Where things are").
 - Ideas not tried: exponentially weighted means instead of plain averages; a hurdle model for the many zero hours; weather data (the city-wide errors are correlated across stations, which points to city-wide drivers).
